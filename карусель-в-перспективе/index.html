@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Custom Spaces — Bespoke Architecture Studio</title>
+<meta name="description" content="Hero for a bespoke architecture and interior design studio with a curved, drifting gallery of warm spaces." />
+<link rel="preload" as="image" href="assets/01-glass-living.jpg" />
+<link rel="preload" as="image" href="assets/02-bedroom.jpg" />
+<link rel="preload" as="image" href="assets/03-grey-lounge.jpg" />
+<link rel="preload" as="image" href="assets/04-garden.jpg" />
+<link rel="preload" as="image" href="assets/05-terrace.jpg" />
+<link rel="preload" as="image" href="assets/06-hallway.jpg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="#" aria-label="Custom Spaces — home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+      <path d="M5.5 18.5 18 6" />
+      <path d="M8.5 6H18v9.5" />
+    </svg>
+  </a>
+
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+
+  <a class="pill" href="#contact">Book a meeting</a>
+</header>
+
+<main class="hero">
+  <h1 class="headline" aria-label="Bespoke Architecture Studio">
+    <span class="line"><span>Bespoke</span></span>
+    <span class="line"><span>Architecture</span></span>
+    <span class="line"><span>Studio</span></span>
+  </h1>
+
+  <p class="tagline">The building you deserve has never been built before.</p>
+
+  <section class="gallery" id="gallery" aria-roledescription="carousel" aria-label="Selected spaces">
+    <div class="stage" id="stage"></div>
+    <p class="sr-only">A drifting, curved gallery of interiors and gardens. Drag horizontally, use the arrow keys, or let it drift.</p>
+  </section>
+
+  <p class="copy">We design private residences and commercial spaces from a blank page. No templates, no repeated floorplans, no shortcuts.</p>
+
+  <div class="actions">
+    <a href="#contact">Book a meeting</a>
+    <a href="#work">See Projects</a>
+  </div>
+</main>
+
+<section class="next" id="work">
+  <div class="next__inner">
+    <p class="eyebrow">Selected spaces — 2009 / 2026</p>
+    <h2>Rooms that hold<br />the light.</h2>
+    <div class="next__meta">
+      <span>Milan</span><span>London</span><span>Copenhagen</span>
+    </div>
+  </div>
+  <footer class="foot" id="contact">
+    <span>© 2026 Custom Spaces</span>
+    <a href="mailto:studio@customspaces.com">studio@customspaces.com</a>
+  </footer>
+</section>
+
+<script src="gallery.js"></script>
+</body>
+</html>

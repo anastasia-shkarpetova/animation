@@ -1,71 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Custom Spaces — Bespoke Architecture Studio</title>
-<meta name="description" content="Hero for a bespoke architecture and interior design studio with a curved, drifting gallery of warm spaces." />
-<link rel="preload" as="image" href="assets/01-glass-living.jpg" />
-<link rel="preload" as="image" href="assets/02-bedroom.jpg" />
-<link rel="preload" as="image" href="assets/03-grey-lounge.jpg" />
-<link rel="preload" as="image" href="assets/04-garden.jpg" />
-<link rel="preload" as="image" href="assets/05-terrace.jpg" />
-<link rel="preload" as="image" href="assets/06-hallway.jpg" />
-<link rel="stylesheet" href="styles.css" />
+<title>Анимации — коллекция</title>
+<meta name="description" content="Коллекция веб-анимаций: карусели, галереи, переходы." />
+<style>
+  :root {
+    --paper: #fbfaf7;
+    --ink: #0f0f0e;
+    --muted: #6e6a63;
+    --line: rgba(15, 15, 14, 0.16);
+    --font: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(28px, 5vw, 72px) clamp(20px, 4vw, 64px) clamp(48px, 6vw, 96px);
+  }
+
+  header { max-width: 1280px; margin: 0 auto clamp(40px, 5vw, 72px); }
+
+  .eyebrow {
+    margin: 0 0 18px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(38px, 6vw, 92px);
+    line-height: 0.96;
+    letter-spacing: -0.048em;
+    font-weight: 700;
+  }
+
+  .lead {
+    margin: clamp(16px, 2vw, 26px) 0 0;
+    max-width: 46ch;
+    font-size: clamp(13px, 1.1vw, 16px);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: clamp(16px, 1.6vw, 26px);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.5s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -22px rgba(15, 15, 14, 0.35);
+  }
+
+  .thumb {
+    aspect-ratio: 16 / 10;
+    background: #ece8e1 center / cover no-repeat;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .body {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px 18px;
+  }
+
+  .name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .kind { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+  footer {
+    max-width: 1280px;
+    margin: clamp(48px, 6vw, 88px) auto 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+</style>
 </head>
 <body>
 
-<header class="nav">
-  <a class="mark" href="#" aria-label="Custom Spaces — home">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
-      <path d="M5.5 18.5 18 6" />
-      <path d="M8.5 6H18v9.5" />
-    </svg>
-  </a>
-
-  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">
-    <span></span><span></span>
-  </button>
-
-  <a class="pill" href="#contact">Book a meeting</a>
+<header>
+  <p class="eyebrow">Коллекция — 2026</p>
+  <h1>Анимации</h1>
+  <p class="lead">Веб-анимации и интерактивные блоки. Каждая папка — самостоятельная страница без сборки и зависимостей.</p>
 </header>
 
-<main class="hero">
-  <h1 class="headline" aria-label="Bespoke Architecture Studio">
-    <span class="line"><span>Bespoke</span></span>
-    <span class="line"><span>Architecture</span></span>
-    <span class="line"><span>Studio</span></span>
-  </h1>
-
-  <p class="tagline">The building you deserve has never been built before.</p>
-
-  <section class="gallery" id="gallery" aria-roledescription="carousel" aria-label="Selected spaces">
-    <div class="stage" id="stage"></div>
-    <p class="sr-only">A drifting, curved gallery of interiors and gardens. Drag horizontally, use the arrow keys, or let it drift.</p>
-  </section>
-
-  <p class="copy">We design private residences and commercial spaces from a blank page. No templates, no repeated floorplans, no shortcuts.</p>
-
-  <div class="actions">
-    <a href="#contact">Book a meeting</a>
-    <a href="#work">See Projects</a>
-  </div>
+<main class="grid">
+  <a class="card" href="карусель-в-перспективе/index.html">
+    <span class="thumb" style="background-image:url('карусель-в-перспективе/preview.jpg')"></span>
+    <span class="body">
+      <span class="name">Карусель в перспективе</span>
+      <span class="kind">Hero · галерея</span>
+    </span>
+  </a>
 </main>
 
-<section class="next" id="work">
-  <div class="next__inner">
-    <p class="eyebrow">Selected spaces — 2009 / 2026</p>
-    <h2>Rooms that hold<br />the light.</h2>
-    <div class="next__meta">
-      <span>Milan</span><span>London</span><span>Copenhagen</span>
-    </div>
-  </div>
-  <footer class="foot" id="contact">
-    <span>© 2026 Custom Spaces</span>
-    <a href="mailto:studio@customspaces.com">studio@customspaces.com</a>
-  </footer>
-</section>
+<footer>Добавляйте новые папки рядом — карточку достаточно продублировать в этом списке.</footer>
 
-<script src="gallery.js"></script>
 </body>
 </html>
